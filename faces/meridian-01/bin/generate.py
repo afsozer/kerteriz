@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the original Meridian 01 assets, WFF source and honest design previews.
+"""Generate the refined Meridian 01.1 assets, WFF source and honest design previews.
 
 Asset geometry is in the Watch6 Classic's native 480-pixel coordinate space.
 PNG assets are supersampled; live text stays native WFF text on the watch.
@@ -74,7 +74,7 @@ def dial(ambient=False):
             a=n*30
             x,y=polar(223,a)
             if n%3:
-                c.text(x,y,f'{n*5:02}',11.5,'#9CA8AC','Regular',.3)
+                c.text(x,y,f'{n*5:02}',12,'#ACB8BB','Regular',.3)
             else:
                 radial_bar(a,217,224,1.6,'#A8B6B9',c)
     for n in range(12):
@@ -88,14 +88,10 @@ def dial(ambient=False):
             radial_bar(a,175 if n%3==0 else 181,197,w,'#6E7C7D' if ambient else '#DAE2E3',c)
             if not ambient:radial_bar(a,175 if n%3==0 else 181,197,.8,'#FFFFFF',c)
     if not ambient:
-        c.text(240,108,'MERIDIAN',15.5,'#CCD6D7',tracking=3.1)
-        c.text(240,130,'01',11,'#7B898D',tracking=2)
+        c.text(240,110,'MERIDIAN',16,'#D4DEDF',tracking=3.1)
         # Small datum lines establish a quiet, precise three-column structure.
         c.line([(124,313),(155,313)],'#2B3639',.8)
         c.line([(325,313),(356,313)],'#2B3639',.8)
-        c.text(140,332,'HAVA',11.5,'#879598',tracking=1.8)
-        c.text(340,332,'PİL',11.5,'#879598',tracking=1.8)
-        c.text(240,400,'LOCAL TIME',10.5,'#68777B',tracking=1.7)
     return c
 
 
@@ -132,16 +128,16 @@ def tint(image,color):
     return result
 
 
-def render(theme='buz', ambient=False, hour=10, minute=9, second=38, battery=76, weather=26, date='11 Eyl · Cum'):
+def render(theme='buz', ambient=False, hour=10, minute=9, second=38, battery=76, weather=26, date='12 Eyl · Cmt'):
     c=Canvas(background='#000000')
     c.image.alpha_composite(dial(ambient).image)
     if not ambient:c.image.alpha_composite(tint(accents().image,THEMES[theme]))
     c.d=ImageDraw.Draw(c.image)
-    c.text(240,159,date,20, '#667476' if ambient else '#AEBABB',tracking=.15)
+    c.text(240,148,date,20, '#667476' if ambient else '#AEBABB',tracking=.15)
     if not ambient:
         c.text(140,292,'—' if weather is None else f'{weather}°',28,INK)
-        c.text(340,292,f'{battery}%',26,INK)
-    c.text(240,369,f'{hour:02}:{minute:02}',40,'#768888' if ambient else '#DCE7E6',weight='Medium',tracking=.7)
+        c.text(340,292,f'{battery}%',28,INK)
+    c.text(240,365,f'{hour:02}:{minute:02}',42,'#768888' if ambient else '#DCE7E6',weight='Medium',tracking=.7)
     angles={'hour':(hour%12)*30+minute*.5+second/120,'minute':minute*6+second*.1,'second':second*6}
     for kind in ['hour','minute','second']:
         if ambient and kind=='second':continue
@@ -171,14 +167,14 @@ def write_source():
         var=f'<Variant mode="AMBIENT" target="alpha" value="{ambient_alpha}"/>' if ambient_alpha is not None else ''
         return f'<PartImage x="0" y="0" width="480" height="480"{attrs}>{var}<Image resource="{resource}"/></PartImage>'
     scene=[image_part('dial',0),image_part('dial_ambient',255,0),image_part('accent',0,tint_color='[CONFIGURATION.accent.0]')]
-    scene.append(text_part(100,143,280,32,20,'#AEBABB','<Template>%d %s · %s<Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/><Parameter expression="[DAY_OF_WEEK_S]"/></Template>',140,spacing=.01))
+    scene.append(text_part(100,132,280,32,20,'#AEBABB','<Template>%d %s · %s<Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/><Parameter expression="[DAY_OF_WEEK_S]"/></Template>',140,spacing=.01))
     scene.append('<Group name="live_information" x="0" y="0" width="480" height="480"><Variant mode="AMBIENT" target="alpha" value="0"/>')
     scene.append('<Condition><Expressions><Expression name="weather_valid">[WEATHER.IS_AVAILABLE] &amp;&amp; ![WEATHER.IS_ERROR]</Expression></Expressions><Compare expression="weather_valid">')
     scene.append(text_part(91,272,98,40,28,INK,'<Template>%d°<Parameter expression="round([WEATHER.TEMPERATURE])"/></Template>'))
     scene.append('</Compare><Default>'+text_part(91,272,98,40,28,MUTED,'—')+'</Default></Condition>')
-    scene.append(text_part(286,272,108,40,26,INK,'<Template>%d%%<Parameter expression="[BATTERY_PERCENT]"/></Template>'))
+    scene.append(text_part(286,272,108,40,28,INK,'<Template>%d%%<Parameter expression="[BATTERY_PERCENT]"/></Template>'))
     scene.append('</Group>')
-    scene.append(text_part(130,341,220,56,40,'#DCE7E6','<Template>%s:%s<Parameter expression="[HOUR_0_23_Z]"/><Parameter expression="[MINUTE_Z]"/></Template>',135,spacing=.018))
+    scene.append(text_part(130,337,220,56,42,'#DCE7E6','<Template>%s:%s<Parameter expression="[HOUR_0_23_Z]"/><Parameter expression="[MINUTE_Z]"/></Template>',135,spacing=.018))
     scene.append('<AnalogClock x="0" y="0" width="480" height="480">')
     for kind in ['hour','minute','second']:
         _,(w,h,pivot)=hand(kind)
@@ -201,7 +197,7 @@ def write_source():
     tree=etree.fromstring(source.encode())
     (RES/'raw/watchface.xml').write_bytes(etree.tostring(tree,pretty_print=True,xml_declaration=True,encoding='utf-8'))
     (ROOT/'src/AndroidManifest.xml').write_text('''<?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.sozer.meridian01" android:versionCode="1" android:versionName="1.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.sozer.meridian01" android:versionCode="2" android:versionName="1.1">
   <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="36"/>
   <uses-feature android:name="android.hardware.type.watch" android:required="true"/>
   <application android:label="@string/watch_face_name" android:hasCode="false" android:allowBackup="false" android:icon="@drawable/preview">
@@ -226,8 +222,8 @@ def main():
     dial(True).export(RES/'drawable-nodpi/dial_ambient.png')
     accents().export(RES/'drawable-nodpi/accent.png')
     for kind in ['hour','minute','second']:hand(kind)[0].export(RES/f'drawable-nodpi/{kind}.png')
-    for theme in THEMES:render(theme).export(PREVIEW/f'meridian-01-{theme}.png')
-    render(ambient=True).export(PREVIEW/'meridian-01-aod.png')
+    for theme in THEMES:render(theme).export(PREVIEW/f'meridian-01-1-{theme}.png')
+    render(ambient=True).export(PREVIEW/'meridian-01-1-aod.png')
     render().export(RES/'drawable-nodpi/preview.png',1)
     # Three times reveal moving-hand overlaps and legibility, not only a hero pose.
     strip=Image.new('RGB',(1440,530),'#0E1315')

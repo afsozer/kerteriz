@@ -14,8 +14,8 @@ function Run-Checked([string]$binary, [string[]]$arguments) {
 Run-Checked "$tools\aapt2.exe" @('compile','--dir',"$source\res",'-o',"$output\compiled.zip")
 Run-Checked "$tools\aapt2.exe" @('link','-o',"$output\unsigned.apk",'-I',$platform,'--manifest',"$source\AndroidManifest.xml",'--auto-add-overlay',"$output\compiled.zip")
 Run-Checked "$tools\zipalign.exe" @('-f','-p','4',"$output\unsigned.apk","$output\aligned.apk")
-Run-Checked "$tools\apksigner.bat" @('sign','--ks',$keystore,'--ks-key-alias','androiddebugkey','--ks-pass','pass:android','--key-pass','pass:android','--out',"$output\meridian-01.apk","$output\aligned.apk")
-Run-Checked "$tools\apksigner.bat" @('verify','--verbose',"$output\meridian-01.apk")
-Run-Checked "$tools\aapt2.exe" @('dump','badging',"$output\meridian-01.apk")
-Get-Item "$output\meridian-01.apk" | Select-Object FullName,Length,LastWriteTimeUtc
-Get-FileHash "$output\meridian-01.apk" -Algorithm SHA256 | Select-Object Hash
+Run-Checked "$tools\apksigner.bat" @('sign','--ks',$keystore,'--ks-key-alias','androiddebugkey','--ks-pass','pass:android','--key-pass','pass:android','--out',"$output\meridian-01-1.apk","$output\aligned.apk")
+Run-Checked "$tools\apksigner.bat" @('verify','--verbose',"$output\meridian-01-1.apk")
+Run-Checked "$tools\aapt2.exe" @('dump','badging',"$output\meridian-01-1.apk")
+Get-Item "$output\meridian-01-1.apk" | Select-Object FullName,Length,LastWriteTimeUtc
+Get-FileHash "$output\meridian-01-1.apk" -Algorithm SHA256 | Select-Object Hash
