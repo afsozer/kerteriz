@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WatchFace width="480" height="480">
+  <Metadata key="CLOCK_TYPE" value="ANALOG"/>
+  <Metadata key="PREVIEW_TIME" value="10:09:42"/>
+  <UserConfigurations>
+    <ColorConfiguration id="accent" displayName="theme_label" defaultValue="0">
+      <ColorOption id="0" displayName="theme_buz" colors="#A8D6D0"/>
+      <ColorOption id="1" displayName="theme_sampanya" colors="#D4B88D"/>
+      <ColorOption id="2" displayName="theme_platin" colors="#D7E1E5"/>
+    </ColorConfiguration>
+  </UserConfigurations>
+  <Scene backgroundColor="#000000">
+    <PartImage x="0" y="0" width="480" height="480" alpha="255">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Image resource="dial"/>
+    </PartImage>
+    <PartImage x="0" y="0" width="480" height="480" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <Image resource="dial_ambient"/>
+    </PartImage>
+    <PartImage x="0" y="0" width="480" height="480" alpha="255" tintColor="[CONFIGURATION.accent.0]">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Image resource="accent"/>
+    </PartImage>
+    <Group name="live" x="0" y="0" width="480" height="480">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Condition>
+        <Expressions>
+          <Expression name="weather_ok">[WEATHER.IS_AVAILABLE] &amp;&amp; ![WEATHER.IS_ERROR]</Expression>
+        </Expressions>
+        <Compare expression="weather_ok">
+          <PartText name="weather" x="380" y="154" width="78" height="46">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER">
+              <Font family="barlow_semibold" size="28" color="#EDF1EF" letterSpacing="0">
+                <Template>%d°<Parameter expression="round([WEATHER.TEMPERATURE])"/></Template>
+              </Font>
+            </Text>
+          </PartText>
+        </Compare>
+        <Default>
+          <PartText name="weather" x="380" y="154" width="78" height="46">
+            <Variant mode="AMBIENT" target="alpha" value="0"/>
+            <Text align="CENTER">
+              <Font family="barlow_semibold" size="28" color="#95A9AB" letterSpacing="0">—</Font>
+            </Text>
+          </PartText>
+        </Default>
+      </Condition>
+      <PartText name="battery" x="375" y="247" width="84" height="43">
+        <Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Text align="CENTER">
+          <Font family="barlow_medium" size="25" color="#C7D3D5" letterSpacing="0">
+            <Template>%%%d<Parameter expression="[BATTERY_PERCENT]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+    </Group>
+    <PartText name="time" x="110" y="372" width="260" height="52">
+      <Variant mode="AMBIENT" target="alpha" value="145"/>
+      <Text align="CENTER">
+        <Font family="barlow_semibold" size="46" color="#F0F4F2" letterSpacing="0.015">
+          <Template>%s:%s<Parameter expression="[HOUR_0_23_Z]"/><Parameter expression="[MINUTE_Z]"/></Template>
+        </Font>
+      </Text>
+    </PartText>
+    <PartText name="date" x="100" y="427" width="280" height="30">
+      <Variant mode="AMBIENT" target="alpha" value="150"/>
+      <Text align="CENTER">
+        <Font family="barlow_medium" size="18" color="#9BADB0" letterSpacing="0.016">
+          <Template>%d %s · %s<Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/><Parameter expression="[DAY_OF_WEEK_S]"/></Template>
+        </Font>
+      </Text>
+    </PartText>
+    <AnalogClock x="0" y="0" width="480" height="480" alpha="255">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <HourHand resource="hour" x="191" y="93" width="22" height="126" pivotX="0.5" pivotY="0.833333333333"/>
+      <MinuteHand resource="minute" x="194" y="62" width="16" height="154" pivotX="0.5" pivotY="0.883116883117"/>
+      <SecondHand resource="second" x="193" y="24" width="18" height="348" pivotX="0.5" pivotY="0.500000000000" tintColor="[CONFIGURATION.accent.0]">
+        <Sweep frequency="5"/>
+      </SecondHand>
+    </AnalogClock>
+    <AnalogClock x="0" y="0" width="480" height="480" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <HourHand resource="hour_ambient" x="191" y="93" width="22" height="126" pivotX="0.5" pivotY="0.833333333333"/>
+      <MinuteHand resource="minute_ambient" x="194" y="62" width="16" height="154" pivotX="0.5" pivotY="0.883116883117"/>
+    </AnalogClock>
+    <PartDraw x="194" y="190" width="16" height="16">
+      <Ellipse x="1" y="1" width="14" height="14">
+        <Fill color="#112128"/>
+        <Stroke color="#8BA5AB" thickness="0.65"/>
+      </Ellipse>
+      <Ellipse x="5.7" y="5.7" width="4.6" height="4.6">
+        <Fill color="[CONFIGURATION.accent.0]"/>
+      </Ellipse>
+    </PartDraw>
+  </Scene>
+</WatchFace>

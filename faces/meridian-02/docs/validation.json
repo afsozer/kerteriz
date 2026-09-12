@@ -1,0 +1,12 @@
+{
+  "structural_schema": "relaxed XSD 1.0 adaptation",
+  "max_visible_hand_radius": 166.09108946599153,
+  "conservative_radius": 167,
+  "clearances_px": {
+    "weather": 11.0,
+    "battery": 12.81,
+    "time": 7.0,
+    "date": 62.0
+  },
+  "device_test": false
+}
