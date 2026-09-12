@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="480" height="480">
+  <Metadata key="CLOCK_TYPE" value="ANALOG"/>
+  <Metadata key="PREVIEW_TIME" value="10:09:38"/>
+  <Scene backgroundColor="#000000">
+    <!-- kadran: dakika halkası + saat alt kadranı + yazı markası -->
+    <PartImage x="0" y="0" width="480" height="480">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Image resource="dial"/>
+    </PartImage>
+    <PartImage x="0" y="0" width="480" height="480" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <Image resource="dial_ambient"/>
+    </PartImage>
+    <!-- günün saatine göre ton: gece indigo, şafak/akşam amber, gün çelik mavisi -->
+    <Group name="tone" x="0" y="0" width="480" height="480">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Condition>
+        <Expressions>
+          <Expression name="is_night">[HOUR_0_23] &lt; 6 || [HOUR_0_23] &gt;= 21</Expression>
+          <Expression name="is_dusk">([HOUR_0_23] &gt;= 6 &amp;&amp; [HOUR_0_23] &lt; 9) || ([HOUR_0_23] &gt;= 18 &amp;&amp; [HOUR_0_23] &lt; 21)</Expression>
+        </Expressions>
+        <Compare expression="is_night">
+          <PartImage x="0" y="0" width="480" height="480" tintColor="#3B4EA8"><Image resource="tone"/></PartImage>
+        </Compare>
+        <Compare expression="is_dusk">
+          <PartImage x="0" y="0" width="480" height="480" tintColor="#D07A3A"><Image resource="tone"/></PartImage>
+        </Compare>
+        <Default>
+          <PartImage x="0" y="0" width="480" height="480" tintColor="#4D8EA6"><Image resource="tone"/></PartImage>
+        </Default>
+      </Condition>
+    </Group>
+    <!-- canlı veriler: hava (solda), pil (sağda) -->
+    <Group name="live_information" x="0" y="0" width="480" height="480">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Condition>
+        <Expressions>
+          <Expression name="weather_valid">[WEATHER.IS_AVAILABLE] &amp;&amp; ![WEATHER.IS_ERROR]</Expression>
+        </Expressions>
+        <Compare expression="weather_valid">
+          <PartText x="82" y="219" width="100" height="42">
+            <Text align="CENTER"><Font family="barlow_semibold" size="30" color="#E6E9EA">
+              <Template>%d°<Parameter expression="round([WEATHER.TEMPERATURE])"/></Template>
+            </Font></Text>
+          </PartText>
+        </Compare>
+        <Default>
+          <PartText x="82" y="219" width="100" height="42">
+            <Text align="CENTER"><Font family="barlow_semibold" size="30" color="#7D878C">—</Font></Text>
+          </PartText>
+        </Default>
+      </Condition>
+      <PartText x="298" y="219" width="100" height="42">
+        <Text align="CENTER"><Font family="barlow_semibold" size="30" color="#E6E9EA">
+          <Template>%%%d<Parameter expression="[BATTERY_PERCENT]"/></Template>
+        </Font></Text>
+      </PartText>
+    </Group>
+    <!-- dijital saat ve tarih -->
+    <PartText x="110" y="288" width="260" height="60">
+      <Variant mode="AMBIENT" target="alpha" value="120"/>
+      <Text align="CENTER"><Font family="barlow_semibold" size="48" color="#F0F2F3" letterSpacing="0.01">
+        <Template>%s:%s<Parameter expression="[HOUR_0_23_Z]"/><Parameter expression="[MINUTE_Z]"/></Template>
+      </Font></Text>
+    </PartText>
+    <PartText x="100" y="356" width="280" height="32">
+      <Variant mode="AMBIENT" target="alpha" value="100"/>
+      <Text align="CENTER"><Font family="barlow_medium" size="19" color="#AEB6BA" letterSpacing="0.01">
+        <Template>%d %s · %s<Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/><Parameter expression="[DAY_OF_WEEK_S]"/></Template>
+      </Font></Text>
+    </PartText>
+    <!-- klasik: üç ibre merkezde; saniye ince amber ibre, ucunda halkada gezen ışıklı nokta -->
+    <AnalogClock x="0" y="0" width="480" height="480">
+      <HourHand resource="hour" x="232" y="122" width="16" height="150" pivotX="0.5" pivotY="0.786666666667">
+        <Variant mode="AMBIENT" target="tintColor" value="#9AA4A8"/>
+      </HourHand>
+      <MinuteHand resource="minute" x="233" y="40" width="14" height="242" pivotX="0.5" pivotY="0.826446280992">
+        <Variant mode="AMBIENT" target="tintColor" value="#9AA4A8"/>
+      </MinuteHand>
+      <SecondHand resource="second" x="228" y="0" width="24" height="480" pivotX="0.5" pivotY="0.5">
+        <Variant mode="AMBIENT" target="alpha" value="0"/>
+        <Sweep frequency="15"/>
+      </SecondHand>
+    </AnalogClock>
+    <PartImage x="228" y="228" width="24" height="24">
+      <Image resource="cap"/>
+    </PartImage>
+  </Scene>
+</WatchFace>
