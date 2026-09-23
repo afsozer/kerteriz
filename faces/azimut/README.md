@@ -27,3 +27,7 @@ Saate: `adb -s <seri> install -r build/azimut-01.apk`, sonra
 
 ## Durum
 12 Eyl 2026: derlendi, imza doğrulandı (SHA256 a55105fe…e722d). Aynı gün 18:49'da gerçek SM-R960'a kablosuz ADB ile kuruldu ve etkinleştirildi (Favorite Id 27). Canlı ekran görüntüsü `preview/azimut-saatte-canli.png`: akşam amber tonu, 32° hava, %83 pil, saniye noktası halkada. `preview/azimut-saatte-aod.png`: sürekli açık ekran cihazdan yakalandı; gri halka/ibreler, soluk dijital saat, saniye/ton/veriler gizli. Gece ve gündüz tonları henüz cihazda görülmedi (saat değişince kendiliğinden geçer).
+
+## Azimut 03 (üçüncü sürüm, 23 Eyl 2026)
+Klasik'in iskeleti (analog merkezde, altta dijital, 9'da hava, 3'te pil) korunup tasarım baştan yapıldı: 360° kerteriz bezeli (30°'de derece rakamları, 0°'da turuncu kuzey üçgeni), krem lume indeksler, ok uçlu saat ve kılıç dakika ibresi, pusula iğnesi saniye (turuncu uç, gri kuyruk), altta çerçeveli LCD penceresi — saat kendi çizdiğimiz 7 segment bitmap fontla (`lcd_*.png`, WFF `BitmapFonts`), tarih Barlow. Ton katmanı yok. AOD: ayrı dış hat ibre takımı (ikinci `AnalogClock`), bezel/rakam/veriler gizli.
+Paket `com.sozer.azimut03`, kaynak `src-03/`, üretim `python3 bin/generate_03.py`, doğrulama `python3 bin/validate.py src-03`, derleme `build.ps1 -Src src-03 -Name azimut-03`. APK `build/azimut-03.apk` 330039 bayt, SHA256 a415a210…88b8. Önizleme `preview/azimut03-sunum.png` (cihaz görüntüsü değil). Saate henüz kurulmadı; BitmapFont'un cihazda çizimi ayrıca doğrulanmalı.

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="480" height="480">
+  <Metadata key="CLOCK_TYPE" value="ANALOG"/>
+  <Metadata key="PREVIEW_TIME" value="10:09:38"/>
+  <BitmapFonts>
+    <BitmapFont name="lcd">
+      <Character name="0" resource="lcd_0" width="28" height="44"/>
+      <Character name="1" resource="lcd_1" width="28" height="44"/>
+      <Character name="2" resource="lcd_2" width="28" height="44"/>
+      <Character name="3" resource="lcd_3" width="28" height="44"/>
+      <Character name="4" resource="lcd_4" width="28" height="44"/>
+      <Character name="5" resource="lcd_5" width="28" height="44"/>
+      <Character name="6" resource="lcd_6" width="28" height="44"/>
+      <Character name="7" resource="lcd_7" width="28" height="44"/>
+      <Character name="8" resource="lcd_8" width="28" height="44"/>
+      <Character name="9" resource="lcd_9" width="28" height="44"/>
+      <Character name=":" resource="lcd_colon" width="12" height="44"/>
+    </BitmapFont>
+  </BitmapFonts>
+  <Scene backgroundColor="#000000">
+    <!-- kadran: kerteriz bezeli, lume indeksler, LCD penceresi -->
+    <PartImage x="0" y="0" width="480" height="480">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Image resource="dial"/>
+    </PartImage>
+    <PartImage x="0" y="0" width="480" height="480" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <Image resource="dial_ambient"/>
+    </PartImage>
+    <!-- canlı veriler: hava (9), pil (3), etiketsiz; turuncu ikonlar -->
+    <Group name="live_information" x="0" y="0" width="480" height="480">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartImage x="0" y="0" width="480" height="480"><Image resource="icons"/></PartImage>
+      <Condition>
+        <Expressions>
+          <Expression name="weather_valid">[WEATHER.IS_AVAILABLE] &amp;&amp; ![WEATHER.IS_ERROR]</Expression>
+        </Expressions>
+        <Compare expression="weather_valid">
+          <PartText x="92" y="221" width="100" height="40">
+            <Text align="CENTER"><Font family="barlow_semibold" size="28" color="#F1E9D8">
+              <Template>%d°<Parameter expression="round([WEATHER.TEMPERATURE])"/></Template>
+            </Font></Text>
+          </PartText>
+        </Compare>
+        <Default>
+          <PartText x="92" y="221" width="100" height="40">
+            <Text align="CENTER"><Font family="barlow_semibold" size="28" color="#707A82">—</Font></Text>
+          </PartText>
+        </Default>
+      </Condition>
+      <PartText x="288" y="221" width="100" height="40">
+        <Text align="CENTER"><Font family="barlow_semibold" size="28" color="#F1E9D8">
+          <Template>%%%d<Parameter expression="[BATTERY_PERCENT]"/></Template>
+        </Font></Text>
+      </PartText>
+    </Group>
+    <!-- LCD: 7 segment bitmap saat + tarih -->
+    <PartText x="152" y="295" width="176" height="46">
+      <Variant mode="AMBIENT" target="alpha" value="150"/>
+      <Text align="CENTER"><BitmapFont family="lcd" size="44">
+        <Template>%s:%s<Parameter expression="[HOUR_0_23_Z]"/><Parameter expression="[MINUTE_Z]"/></Template>
+      </BitmapFont></Text>
+    </PartText>
+    <PartText x="152" y="350" width="176" height="24">
+      <Variant mode="AMBIENT" target="alpha" value="110"/>
+      <Text align="CENTER"><Font family="barlow_medium" size="17" color="#96A0A8">
+        <Template>%s %d %s<Parameter expression="[DAY_OF_WEEK_S]"/><Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/></Template>
+      </Font></Text>
+    </PartText>
+    <!-- ibreler: etkin mod (lume dolgulu, pusula iğnesi saniye) -->
+    <AnalogClock x="0" y="0" width="480" height="480">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <HourHand resource="hour" x="229" y="122" width="22" height="140" pivotX="0.5" pivotY="0.8428571428571429"/>
+      <MinuteHand resource="minute" x="232" y="44" width="16" height="226" pivotX="0.5" pivotY="0.8672566371681416"/>
+      <SecondHand resource="second" x="228" y="0" width="24" height="480" pivotX="0.5" pivotY="0.5">
+        <Sweep frequency="15"/>
+      </SecondHand>
+    </AnalogClock>
+    <PartImage x="228" y="228" width="24" height="24">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Image resource="cap"/>
+    </PartImage>
+    <!-- ibreler: sürekli açık (yalnız dış hat) -->
+    <AnalogClock x="0" y="0" width="480" height="480" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <HourHand resource="hour_ambient" x="229" y="122" width="22" height="140" pivotX="0.5" pivotY="0.8428571428571429"/>
+      <MinuteHand resource="minute_ambient" x="232" y="44" width="16" height="226" pivotX="0.5" pivotY="0.8672566371681416"/>
+    </AnalogClock>
+    <PartImage x="228" y="228" width="24" height="24" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <Image resource="cap_ambient"/>
+    </PartImage>
+  </Scene>
+</WatchFace>
