@@ -7,3 +7,5 @@ work/
 *.keystore
 *.jks
 docs/local-*.md
+.stfolder/
+docs/local-kerteriz-derleme.md
