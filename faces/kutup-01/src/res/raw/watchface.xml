@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="480" height="480">
+  <Metadata key="CLOCK_TYPE" value="ANALOG"/>
+  <Metadata key="PREVIEW_TIME" value="10:09:38"/>
+  <UserConfigurations>
+    <ColorConfiguration id="accent" displayName="theme_label" defaultValue="0">
+      <ColorOption id="0" displayName="theme_kutup" colors="#7EC8E3"/>
+      <ColorOption id="1" displayName="theme_kehribar" colors="#D8A45B"/>
+      <ColorOption id="2" displayName="theme_zumrut" colors="#52B788"/>
+      <ColorOption id="3" displayName="theme_kizil" colors="#E06D53"/>
+    </ColorConfiguration>
+  </UserConfigurations>
+  <Scene backgroundColor="#000000">
+    <PartImage x="0" y="0" width="480" height="480">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Image resource="dial"/>
+    </PartImage>
+    <PartImage x="0" y="0" width="480" height="480" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <Image resource="dial_ambient"/>
+    </PartImage>
+    <PartImage x="0" y="0" width="480" height="480" tintColor="[CONFIGURATION.accent.0]">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Image resource="accent"/>
+    </PartImage>
+    <PartImage x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Gyro angle="0.65 * clamp([ACCELEROMETER_ANGLE_X], -60, 60) + 0.35 * clamp([ACCELEROMETER_ANGLE_Y], -60, 60)"/>
+      <Image resource="sheen"/>
+    </PartImage>
+    <PartText x="110" y="127" width="260" height="26">
+      <Variant mode="AMBIENT" target="alpha" value="95"/>
+      <Text align="CENTER">
+        <Font family="barlow_medium" size="17" color="#AEB8C4" letterSpacing="0.015">
+          <Template>%d %s · %s<Parameter expression="[DAY]"/><Parameter expression="[MONTH_S]"/><Parameter expression="[DAY_OF_WEEK_S]"/></Template>
+        </Font>
+      </Text>
+    </PartText>
+    <Group name="live_information" x="0" y="0" width="480" height="480">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <PartDraw x="86" y="204" width="72" height="72">
+        <Arc centerX="36" centerY="36" width="63" height="63" startAngle="-135" endAngle="135" direction="CLOCKWISE">
+          <Stroke color="#202834" thickness="2.8" cap="ROUND"/>
+        </Arc>
+      </PartDraw>
+      <Condition>
+        <Expressions>
+          <Expression name="weather_valid">[WEATHER.IS_AVAILABLE] &amp;&amp; ![WEATHER.IS_ERROR]</Expression>
+        </Expressions>
+        <Compare expression="weather_valid">
+          <PartDraw x="86" y="204" width="72" height="72">
+            <Arc centerX="36" centerY="36" width="63" height="63" startAngle="-135" endAngle="135" direction="CLOCKWISE">
+              <Stroke color="[CONFIGURATION.accent.0]" thickness="3.0" cap="ROUND"/>
+              <Transform target="endAngle" value="-135 + 270 * clamp((round([WEATHER.TEMPERATURE]) + 10) / 55, 0, 1)"/>
+            </Arc>
+          </PartDraw>
+          <PartText x="86" y="224" width="72" height="32">
+            <Text align="CENTER">
+              <Font family="barlow_semibold" size="20" color="#EEF2F6" letterSpacing="0">
+                <Template>%d°<Parameter expression="round([WEATHER.TEMPERATURE])"/></Template>
+              </Font>
+            </Text>
+          </PartText>
+        </Compare>
+        <Default>
+          <PartText x="86" y="224" width="72" height="32">
+            <Text align="CENTER">
+              <Font family="barlow_semibold" size="20" color="#6E7A88" letterSpacing="0">—</Font>
+            </Text>
+          </PartText>
+        </Default>
+      </Condition>
+      <PartDraw x="322" y="204" width="72" height="72">
+        <Arc centerX="36" centerY="36" width="63" height="63" startAngle="-135" endAngle="135" direction="CLOCKWISE">
+          <Stroke color="#202834" thickness="2.8" cap="ROUND"/>
+        </Arc>
+      </PartDraw>
+      <PartDraw x="322" y="204" width="72" height="72">
+        <Arc centerX="36" centerY="36" width="63" height="63" startAngle="-135" endAngle="135" direction="CLOCKWISE">
+          <Stroke color="[CONFIGURATION.accent.0]" thickness="3.0" cap="ROUND"/>
+          <Transform target="endAngle" value="-135 + 2.7 * [BATTERY_PERCENT]"/>
+        </Arc>
+      </PartDraw>
+      <PartText x="322" y="224" width="72" height="32">
+        <Text align="CENTER">
+          <Font family="barlow_semibold" size="20" color="#EEF2F6" letterSpacing="0">
+            <Template>%%%d<Parameter expression="[BATTERY_PERCENT]"/></Template>
+          </Font>
+        </Text>
+      </PartText>
+    </Group>
+    <PartText x="167" y="321" width="146" height="46">
+      <Variant mode="AMBIENT" target="alpha" value="125"/>
+      <Text align="CENTER">
+        <Font family="barlow_semibold" size="35" color="#F1F5F9" letterSpacing="0.02">
+          <Template>%s:%s<Parameter expression="[HOUR_0_23_Z]"/><Parameter expression="[MINUTE_Z]"/></Template>
+        </Font>
+      </Text>
+    </PartText>
+    <AnalogClock x="0" y="0" width="480" height="480">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <HourHand resource="hour" x="228" y="120" width="24" height="144" pivotX="0.5" pivotY="0.833333333333"/>
+      <MinuteHand resource="minute" x="230" y="58" width="20" height="212" pivotX="0.5" pivotY="0.858490566038"/>
+      <SecondHand resource="second" x="228" y="36" width="24" height="256" pivotX="0.5" pivotY="0.796875" tintColor="[CONFIGURATION.accent.0]">
+        <Sweep frequency="15"/>
+      </SecondHand>
+    </AnalogClock>
+    <PartImage x="227" y="227" width="26" height="26">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Image resource="cap"/>
+    </PartImage>
+    <PartImage x="227" y="227" width="26" height="26" tintColor="[CONFIGURATION.accent.0]">
+      <Variant mode="AMBIENT" target="alpha" value="0"/>
+      <Image resource="cap_accent"/>
+    </PartImage>
+    <AnalogClock x="0" y="0" width="480" height="480" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <HourHand resource="hour_ambient" x="228" y="120" width="24" height="144" pivotX="0.5" pivotY="0.833333333333"/>
+      <MinuteHand resource="minute_ambient" x="230" y="58" width="20" height="212" pivotX="0.5" pivotY="0.858490566038"/>
+    </AnalogClock>
+    <PartImage x="227" y="227" width="26" height="26" alpha="0">
+      <Variant mode="AMBIENT" target="alpha" value="255"/>
+      <Image resource="cap_ambient"/>
+    </PartImage>
+  </Scene>
+</WatchFace>

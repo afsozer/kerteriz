@@ -2,14 +2,15 @@
 
 A series of original watch faces for Wear OS, written in Google's
 [Watch Face Format](https://developer.android.com/training/wearables/wff) (WFF v2).
-*Kerteriz* is Turkish for taking a bearing, the navigator's fix. The two lines in the
-series, **Azimut** and **Meridian**, are named after the two readings that fix takes.
+*Kerteriz* is Turkish for taking a bearing, the navigator's fix. The three lines in the
+series, **Azimut**, **Meridian**, and **Kutup** (*pole / North Star*, the fixed point the sky turns around), are named after the navigator's bearings and reference point.
 
 <p align="center">
-  <img src="faces/azimut/preview/azimut03-gun.png" width="200" alt="Azimut 03">
-  <img src="faces/meridian-01/preview/meridian-01-1-buz.png" width="200" alt="Meridian 01">
-  <img src="faces/meridian-02/preview/meridian-02-platin.png" width="200" alt="Meridian 02">
-  <img src="faces/azimut/preview/sakura-v3-live.png" width="165" alt="Azimut Sakura">
+  <img src="faces/azimut/preview/azimut03-gun.png" width="155" alt="Azimut 03">
+  <img src="faces/meridian-01/preview/meridian-01-1-buz.png" width="155" alt="Meridian 01">
+  <img src="faces/meridian-02/preview/meridian-02-platin.png" width="155" alt="Meridian 02">
+  <img src="faces/kutup-01/preview/kutup-01-kutup.png" width="155" alt="Kutup 01">
+  <img src="faces/azimut/preview/sakura-v3-live.png" width="130" alt="Azimut Sakura">
 </p>
 
 Target: Galaxy Watch6 Classic 47 mm (SM-R960, 480 × 480). Sakura targets the Galaxy Watch FE (SM-R861, 396 × 396).
@@ -25,6 +26,7 @@ Wear OS 5+ (API 34), target API 36.
 | [Azimut Klasik](faces/azimut) | Three centre hands | The same tint and data layer on a conventional layout. |
 | [Azimut 03](faces/azimut) | 360° bearing bezel, compass-needle seconds | An LCD window with a custom 7-segment bitmap font (WFF `BitmapFonts`). A separate outline hand set for always-on mode. |
 | [Azimut Sakura](faces/azimut) | Digital, for Galaxy Watch FE | Large two-weight time on an AI-generated sakura background. A battery bar fills to the live percentage. |
+| [Kutup 01](faces/kutup-01) | Classic three hands, bi-compax arcs, digital window | Two-tone faceted Dauphine hands, brushed obsidian sunray dial, gyro-driven sapphire sheen, live 270° weather and battery power-reserve arcs, and four selectable accent themes. Verified live and AOD on Watch6 Classic. |
 
 Every face ships an always-on (ambient) design that drops the colour, seconds and data.
 Missing weather data shows `—` rather than a placeholder value.
@@ -51,7 +53,7 @@ faces/<face>/
 ## Build
 
 ```sh
-pip install pillow lxml
+pip install pillow lxml numpy
 cd faces/azimut
 python3 bin/generate_03.py         # regenerate assets and previews
 python3 bin/validate.py src-03     # structural check

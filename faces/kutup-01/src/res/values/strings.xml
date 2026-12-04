@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="watch_face_name">Kutup 01</string>
+  <string name="theme_label">Renk teması</string>
+  <string name="theme_kutup">Kutup</string>
+  <string name="theme_kehribar">Kehribar</string>
+  <string name="theme_zumrut">Zümrüt</string>
+  <string name="theme_kizil">Kızıl</string>
+</resources>
